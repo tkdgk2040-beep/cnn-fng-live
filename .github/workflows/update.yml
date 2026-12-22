@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
 
+# VIX 워크플로우와 실행 순서를 공유
+concurrency:
+  group: market-data-file-updates
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -63,3 +68,4 @@ jobs:
           git diff --cached --quiet || git commit -m "Update CNN Fear and Greed"
           git pull --rebase origin main
           git push
+
