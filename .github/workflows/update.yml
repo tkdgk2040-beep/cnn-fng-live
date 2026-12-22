@@ -2,6 +2,8 @@ name: Update CNN Fear and Greed
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0,30 * * * *'
 
 permissions:
   contents: write
@@ -21,7 +23,6 @@ jobs:
         run: |
           python - <<'PY'
           import requests
-          import json
           import math
 
           url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
@@ -57,7 +58,7 @@ jobs:
       - name: Save updated value
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add fng.txt
           git diff --cached --quiet || git commit -m "Update CNN Fear and Greed"
           git push
