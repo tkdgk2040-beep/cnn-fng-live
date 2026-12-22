@@ -3,7 +3,7 @@ name: Update CNN Fear and Greed
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2-59/5 * * * *'
 
 # VIX 워크플로우와 실행 순서를 공유
 concurrency:
